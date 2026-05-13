@@ -1,0 +1,30 @@
+server:
+  port: 8080
+  netty:
+    threads:
+      worker: 32
+    connection-timeout: 20000
+
+spring:
+  application:
+    name: wycwebflux
+  # R2DBC 响应式 PostgreSQL 配置
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/webflux_db
+    username: postgres
+    password: xxxxy5
+    pool:
+      initial-size: 32
+      max-size: 200
+      max-acquire-time: 10000
+      max-idle-time: 300000
+
+  # 启动自动建表（resources/schema.sql）
+  sql:
+    init:
+      mode: always
+logging:
+  level:
+    root: error
+    io.r2dbc: error
+    org.springframework: error
